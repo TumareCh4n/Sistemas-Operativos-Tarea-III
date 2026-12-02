@@ -255,4 +255,67 @@ class Disco{
     cout << "Accesos realizados: 2" << endl;
 
     return 2;}
+
+
+    int CantidadBloquesLibres(){
+    int counter = 0;
+
+    for(int i = 0; i < bloquesTotales; i++){
+        if(bloques[i].getOcupao() == 0){
+            counter++;
+        }
+    }
+
+    return counter;
+}
+
+int MayorEspacioContiguo(){
+    int counter = 0;
+    int mayor = 0;
+
+    for(int i = 0; i < bloquesTotales; i++){
+        if(bloques[i].getOcupao() == 0){
+            counter++;
+
+            if(counter > mayor){
+                mayor = counter;
+            }
+        }else{
+            counter = 0;
+        }
+    }
+
+    return mayor;
+}
+
+double FragmentacionExterna(){
+    int libres = CantidadBloquesLibres();
+    int mayor = MayorEspacioContiguo();
+
+    if(libres == 0){
+        return 0.0;
+    }
+
+    return (1.0 - static_cast<double>(mayor) / libres) * 100.0;
+}
+
+double UtilizacionDisco(){
+    if(bloquesTotales == 0){
+        return 0.0;
+    }
+
+    int ocupados = bloquesTotales - CantidadBloquesLibres();
+
+    return static_cast<double>(ocupados) / bloquesTotales * 100.0;
+}
+
+void PrintEstadisticasDisco(){
+    cout << "\n===== ESTADISTICAS DEL PAPUDISCO =====" << endl;
+    cout << "Bloques totales: " << bloquesTotales << endl;
+    cout << "Bloques libres: " << CantidadBloquesLibres() << endl;
+    cout << "Bloques ocupados: " << bloquesTotales - CantidadBloquesLibres() << endl;
+    cout << "Mayor espacio contiguo: " << MayorEspacioContiguo() << endl;
+    cout << "Fragmentacion externa: " << FragmentacionExterna() << "%" << endl;
+    cout << "Utilizacion del disco: " << UtilizacionDisco() << "%" << endl;
+}
 };
