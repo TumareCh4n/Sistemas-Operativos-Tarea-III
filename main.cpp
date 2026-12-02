@@ -249,7 +249,7 @@ int main(){
 
                 ListaArchivos.back().printweas();
 
-                cout << "No hay espacio po, gg" << endl;
+                cout << "No hay espacio po, gg ez" << endl;
 
                 ListaArchivos.pop_back();
 
