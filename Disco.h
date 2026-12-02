@@ -152,15 +152,107 @@ class Disco{
     }
 
     int AccesoContiguo(Archivos &archivo, int posicionLogica){
-        int BloquesNecesarios = (archivo.getTamaño() + TamañoBloque - 1) / TamañoBloque;
-        if(posicionLogica < 0 || posicionLogica >= archivo.getTamaño()){
-            return -1; // Posición lógica fuera de rango
-        }
-        int bloqueFisico = archivo.getBloqueIndice() + (posicionLogica / TamañoBloque);
-        if(bloqueFisico >= archivo.getBloqueIndice() + BloquesNecesarios){
-            return -1; // Bloque físico fuera de rango
-        }
-        return bloqueFisico;
+
+    if(posicionLogica < 0 || posicionLogica >= archivo.getTamaño()){
+        return -1;
     }
-    
+
+    int BloqueLogico = posicionLogica / TamañoBloque;
+    int Offset = posicionLogica % TamañoBloque;
+    int PrimerBloque = archivo.getPrimerBloque();
+
+    if(PrimerBloque == -1){
+        return -1;
+    }
+
+    int BloqueFisico = PrimerBloque + BloqueLogico;
+
+    if(BloqueFisico < 0 || BloqueFisico >= bloquesTotales){
+        return -1;
+    }
+
+    cout << "Accediendo al archivo ID: " << archivo.getId() << endl;
+    cout << "Posicion logica: " << posicionLogica << endl;
+    cout << "Bloque logico: " << BloqueLogico << endl;
+    cout << "Bloque fisico: " << BloqueFisico << endl;
+    cout << "Offset: " << Offset << endl;
+    cout << "Accesos realizados: 1" << endl;
+
+    return 1;
+}
+
+    int AccesoEnlazado(Archivos &archivo, int posicionLogica){
+
+        
+
+    if(posicionLogica < 0 || posicionLogica >= archivo.getTamaño()){
+        return -1;
+    }
+
+    int EspacioUtil = TamañoBloque - 4;
+    int BloqueLogico = posicionLogica / EspacioUtil;
+    int Offset = posicionLogica % EspacioUtil;
+
+    int BloqueFisico = archivo.getPrimerBloque();
+
+    if(BloqueFisico < 0 || BloqueFisico >= bloquesTotales){
+        return -1;
+    }
+
+    for(int i = 0; i < BloqueLogico; i++){
+
+        BloqueFisico = bloques[BloqueFisico].getSiguienteBloque();
+
+        if(BloqueFisico < 0 || BloqueFisico >= bloquesTotales){
+            return -1;
+        }
+    }
+
+    int accesos = BloqueLogico + 1;
+
+    cout << "Accediendo al archivo ID: " << archivo.getId() << endl;
+    cout << "Posicion logica: " << posicionLogica << endl;
+    cout << "Bloque logico: " << BloqueLogico << endl;
+    cout << "Bloque fisico: " << BloqueFisico << endl;
+    cout << "Offset: " << Offset << endl;
+    cout << "Accesos realizados: " << accesos << endl;
+
+    return accesos;
+}
+
+    int AccesoIndexado(Archivos &archivo, int posicionLogica){
+
+    if(posicionLogica < 0 || posicionLogica >= archivo.getTamaño()){
+        return -1;
+    }
+
+    int BloqueLogico = posicionLogica / TamañoBloque;
+    int Offset = posicionLogica % TamañoBloque;
+
+    int bloqueIndice = archivo.getBloqueIndice();
+
+    if(bloqueIndice < 0 || bloqueIndice >= bloquesTotales){
+        return -1;
+    }
+
+    const vector<int> &referencias = bloques[bloqueIndice].getReferencias();
+
+    if(BloqueLogico < 0 || BloqueLogico >= static_cast<int>(referencias.size())){
+    return -1;
+}
+
+    int BloqueFisico = referencias[BloqueLogico];
+
+    if(BloqueFisico < 0 || BloqueFisico >= bloquesTotales){
+        return -1;
+    }
+
+    cout << "Accediendo al archivo ID: " << archivo.getId() << endl;
+    cout << "Posicion logica: " << posicionLogica << endl;
+    cout << "Bloque logico: " << BloqueLogico << endl;
+    cout << "Bloque fisico: " << BloqueFisico << endl;
+    cout << "Offset: " << Offset << endl;
+    cout << "Accesos realizados: 2" << endl;
+
+    return 2;}
 };

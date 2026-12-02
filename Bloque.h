@@ -14,6 +14,7 @@ class Bloque{
         this->IdArchivo = IdArchivo; //inicializado siempre en 0
         this ->siguienteBloque = -1; //inicializado siempre en -1
     }
+    
     bool GetEsIndice() const {
         return esIndice;
     }
@@ -28,6 +29,10 @@ class Bloque{
     void AgregarReferencia(int referencia){
     referencias.push_back(referencia);
     }
+    const vector<int>& getReferencias() const{
+    return referencias;
+}
+
     void LimpiarReferencias(){
     referencias.clear();
     }

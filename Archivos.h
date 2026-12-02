@@ -39,7 +39,13 @@ public:
 }
         cout << endl;
     }
+    int getPrimerBloque() const {
+    if(bloquesAsignados.empty()){
+        return -1;
+    }
 
+    return bloquesAsignados[0];
+    }
     int getBloqueIndice() const {
         return bloqueIndice;
     }
