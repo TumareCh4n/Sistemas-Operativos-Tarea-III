@@ -1,4 +1,4 @@
-# Papusimulador de Archivos
+# simulador de Archivos
 
 **Universidad Diego Portales**  
 Escuela de Informática y Telecomunicaciones  
